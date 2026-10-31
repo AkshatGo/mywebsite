@@ -1,3 +1,22 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment
+.env
+.env*.local
+
+# Vercel
+.vercel
+
 # OS / editor noise
 .DS_Store
 Thumbs.db
@@ -5,6 +24,6 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Logs and local env
+# Logs
 *.log
-.env
+npm-debug.log*

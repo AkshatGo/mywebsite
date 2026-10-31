@@ -1,34 +1,50 @@
-# mywebsite
+# AKSHAT GODIKA / DIGITAL WORKSPACE
 
-A simple static website with no build step.
+Personal portfolio of Akshat Godika — software engineering, AI/ML, research and
+embedded systems. Built as a warm-monochrome, editorial, interactive folio.
 
-## Structure
+> Status: **Phase 0 complete** — architecture and design system defined.
+> The application is under active construction; see `PROJECT_PLAN.md`.
 
-```
-mywebsite/
-├── index.html   # main page
-├── style.css    # styles
-└── README.md
-```
+## Documentation
 
-## View locally
+| File | Purpose |
+| --- | --- |
+| `AGENTS.md` | Permanent engineering rules for this repository |
+| `PROJECT_PLAN.md` | Master specification, phases, acceptance criteria |
+| `DESIGN_SYSTEM.md` | Colour, type, spacing, motion, component contracts |
+| `docs/architecture.md` | Runtime shape, directory map, data model, budgets |
+| `docs/content-inventory.md` | Verified facts and every missing content item |
 
-Open `index.html` in a browser, or serve the folder:
+## Stack
+
+Next.js 16 (App Router) · TypeScript (strict) · Tailwind CSS v4 · GSAP ·
+Motion for React · Three.js / React Three Fiber · Lucide · Vercel.
+
+## Local development
 
 ```bash
-python3 -m http.server 8000
+npm install
+npm run dev        # http://localhost:3000
+npm run typecheck
+npm run lint
+npm run build
 ```
 
-Then visit <http://localhost:8000>.
+## Repository layout
 
-## Deploy
+```
+src/app          routes and route handlers
+src/components   section UI (navigation, hero, labs, projects, …)
+src/data         typed content — the single source of truth for copy
+src/three        3D scene modules (lazy loaded)
+src/lib          utilities, validation, site config
+src/types        content types
+docs             architecture, content inventory, testing, deployment
+archive          superseded static starter (reference only)
+```
 
-Any static host works. For GitHub Pages:
+## Content policy
 
-1. Go to **Settings → Pages**.
-2. Under **Build and deployment**, set **Source** to `Deploy from a branch`.
-3. Choose the `main` branch and the `/ (root)` folder.
-
-## License
-
-MIT
+Nothing on this site is invented. Missing facts render as labelled
+`DOCUMENTATION PENDING` placeholders until the owner supplies verified data.

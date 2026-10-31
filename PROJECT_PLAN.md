@@ -162,6 +162,5 @@ no invented content, no secrets in the client, mobile parity, honest test report
 | 2 3D hero | ✅ complete | `feat: phase 2` |
 | 3 Laboratories | ✅ complete | `feat: phase 3` |
 | 4 Identity | ✅ complete | `feat: phase 4` |
-| 5 Backend | ⏳ next | — |
-| 5 Backend | ⏳ | — |
+| 5 Backend | ✅ complete | `feat: phase 5` |
 | 6 Audit & deploy | ⏳ | — |

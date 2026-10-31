@@ -3,8 +3,8 @@
 Personal portfolio of Akshat Godika — software engineering, AI/ML, research and
 embedded systems. Built as a warm-monochrome, editorial, interactive folio.
 
-> Status: **Phase 0 complete** — architecture and design system defined.
-> The application is under active construction; see `PROJECT_PLAN.md`.
+> Status: **Phases 0–5 complete** — personal portfolio fully built.
+> See `PROJECT_PLAN.md` for the phase status board and Phase 6 (audit & deployment) remaining.
 
 ## Documentation
 

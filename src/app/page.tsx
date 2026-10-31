@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import { AbilityCard } from "@/components/ability-card/AbilityCard";
 import { ContactSection } from "@/components/contact/ContactSection";
 import { Hero } from "@/components/hero/Hero";
-import { LaboratoryGrid } from "@/components/laboratories/LaboratoryGrid";
+import { LaboratoryExplorer } from "@/components/laboratories/LaboratoryExplorer";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ResearchList } from "@/components/research/ResearchList";
 import { Timeline } from "@/components/timeline/Timeline";
@@ -82,7 +82,7 @@ export default function HomePage() {
           </p>
         }
       >
-        <LaboratoryGrid />
+        <LaboratoryExplorer />
       </Section>
 
       <Section

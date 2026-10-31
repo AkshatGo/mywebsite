@@ -1,80 +1,22 @@
 import type { CaseStudy } from "@/types/content";
+import {
+  caseStudyAnchor,
+  caseStudySections,
+} from "@/data/case-study-sections";
 import { cn } from "@/lib/cn";
-
-const sections: Array<{
-  key: keyof CaseStudy;
-  index: string;
-  label: string;
-  pending: string;
-}> = [
-  {
-    key: "problem",
-    index: "01",
-    label: "Problem",
-    pending: "The problem statement has not been written yet.",
-  },
-  {
-    key: "motivation",
-    index: "02",
-    label: "Motivation",
-    pending: "Why this was worth building is not documented yet.",
-  },
-  {
-    key: "researchGap",
-    index: "03",
-    label: "Research gap",
-    pending: "Existing work and the gap this addresses are not documented yet.",
-  },
-  {
-    key: "architecture",
-    index: "04",
-    label: "Technical architecture",
-    pending: "The system architecture has not been documented yet.",
-  },
-  {
-    key: "methodology",
-    index: "05",
-    label: "Methodology",
-    pending: "Method and evaluation approach are not documented yet.",
-  },
-  {
-    key: "implementation",
-    index: "06",
-    label: "Implementation",
-    pending: "Implementation notes are not documented yet.",
-  },
-  {
-    key: "results",
-    index: "07",
-    label: "Results & evaluation",
-    pending: "No results have been published. Numbers will appear only when measured.",
-  },
-  {
-    key: "limitations",
-    index: "08",
-    label: "Limitations",
-    pending: "Limitations are not documented yet.",
-  },
-  {
-    key: "future",
-    index: "09",
-    label: "Future work",
-    pending: "Next steps are not documented yet.",
-  },
-];
 
 export function CaseStudyBody({ caseStudy }: { caseStudy: CaseStudy }) {
   return (
     <div className="border-t border-line">
-      {sections.map((section) => {
+      {caseStudySections.map((section) => {
         const content = caseStudy[section.key];
         const isDiagram = section.key === "architecture";
 
         return (
           <section
             key={section.key}
-            id={`section-${section.key}`}
-            className="grid gap-4 border-b border-line py-9 sm:grid-cols-12 sm:gap-6"
+            id={caseStudyAnchor(section.key)}
+            className="grid scroll-mt-28 gap-4 border-b border-line py-9 sm:grid-cols-12 sm:gap-6"
           >
             <div className="sm:col-span-3">
               <p className="mono-label">{section.index}</p>

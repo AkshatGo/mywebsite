@@ -6,6 +6,10 @@ import { ArrowLeft, ArrowRight, ArrowUpRight, GitBranch } from "lucide-react";
 import { CaseStudyBody } from "@/components/projects/CaseStudyBody";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { TechTag } from "@/components/ui/TechTag";
+import {
+  caseStudyAnchor,
+  caseStudySections,
+} from "@/data/case-study-sections";
 import { laboratories } from "@/data/laboratories";
 import { getProject, projects } from "@/data/projects";
 
@@ -144,25 +148,15 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <div className="lg:sticky lg:top-28">
               <p className="mono-label">In this study</p>
               <ol className="mt-4 space-y-2">
-                {[
-                  "Problem",
-                  "Motivation",
-                  "Research gap",
-                  "Architecture",
-                  "Methodology",
-                  "Implementation",
-                  "Results",
-                  "Limitations",
-                  "Future work",
-                ].map((item, index) => (
-                  <li
-                    key={item}
-                    className="flex items-baseline gap-3 font-mono text-[10px] uppercase tracking-[0.1em] text-ink3"
-                  >
-                    <span className="text-ink3/60">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    {item}
+                {caseStudySections.map((section) => (
+                  <li key={section.key}>
+                    <a
+                      href={`#${caseStudyAnchor(section.key)}`}
+                      className="group flex items-baseline gap-3 font-mono text-[10px] uppercase tracking-[0.1em] text-ink3 transition-colors hover:text-ink"
+                    >
+                      <span className="text-ink3/60">{section.index}</span>
+                      {section.short}
+                    </a>
                   </li>
                 ))}
               </ol>

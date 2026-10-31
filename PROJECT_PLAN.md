@@ -160,7 +160,7 @@ no invented content, no secrets in the client, mobile parity, honest test report
 | 0 Audit & planning | ✅ complete | `chore: phase 0` |
 | 1 MVP | ✅ complete | `feat: phase 1` |
 | 2 3D hero | ✅ complete | `feat: phase 2` |
-| 3 Laboratories | ⏳ next | — |
-| 4 Identity | ⏳ | — |
+| 3 Laboratories | ✅ complete | `feat: phase 3` |
+| 4 Identity | ⏳ next | — |
 | 5 Backend | ⏳ | — |
 | 6 Audit & deploy | ⏳ | — |

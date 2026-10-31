@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { site } from "@/lib/site";
+import { HeroVisual } from "./HeroVisual";
 
 /**
  * Phase 1 hero: a CSS-only composition. Phase 2 replaces the decorative
@@ -15,21 +16,13 @@ export function Hero() {
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="hero-rule-grid absolute inset-0" />
 
-        <div className="absolute -right-[22%] top-1/2 aspect-square w-[78vw] max-w-[860px] -translate-y-1/2 opacity-25 sm:-right-[12%] sm:opacity-60">
-          <div className="ring inset-0" />
-          <div className="ring inset-[11%]" />
-          <div className="ring inset-[24%]" />
-          <div className="ring inset-[37%]" />
-          <div className="absolute inset-0 motion-safe:animate-[orbit_120s_linear_infinite]">
-            <span className="absolute left-1/2 top-0 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink/70" />
-          </div>
-          <div className="absolute inset-[24%] motion-safe:animate-[orbit_80s_linear_infinite_reverse]">
-            <span className="absolute left-0 top-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ink/40" />
-          </div>
-        </div>
+        <HeroVisual />
 
         {/* Keeps the left column's typography clear of the ring system. */}
         <div className="absolute inset-y-0 left-0 w-[58%] bg-gradient-to-r from-bg via-bg/85 to-transparent" />
+
+        {/* Below lg the copy runs full width, so the lower band gets its own scrim. */}
+        <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-bg via-bg/80 to-transparent lg:hidden" />
 
         <div
           className="absolute inset-0"

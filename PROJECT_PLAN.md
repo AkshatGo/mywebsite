@@ -158,8 +158,8 @@ no invented content, no secrets in the client, mobile parity, honest test report
 | Phase | State | Commit |
 | --- | --- | --- |
 | 0 Audit & planning | ✅ complete | `chore: phase 0` |
-| 1 MVP | ⏳ next | — |
-| 2 3D hero | ⏳ | — |
+| 1 MVP | ✅ complete | `feat: phase 1` |
+| 2 3D hero | ⏳ next | — |
 | 3 Laboratories | ⏳ | — |
 | 4 Identity | ⏳ | — |
 | 5 Backend | ⏳ | — |

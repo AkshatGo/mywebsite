@@ -1,0 +1,30 @@
+:root {
+  /* Surfaces */
+  --bg: #111110;
+  --bg-raised: #191917;
+  --surface: #20201d;
+
+  /* Ink */
+  --ink: #e9e5da;
+  --ink-2: #a6a398;
+  --ink-3: #77766f;
+
+  /* Lines */
+  --line: rgba(235, 231, 220, 0.15);
+  --line-strong: rgba(235, 231, 220, 0.32);
+
+  /* Focus (only permitted warm accent) */
+  --focus: #f2c879;
+
+  /* Layout */
+  --gutter: clamp(1.25rem, 5vw, 4rem);
+  --max: 1180px;
+  --section-y: clamp(4.5rem, 10vw, 9rem);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-1: 120ms;
+  --dur-2: 240ms;
+  --dur-3: 480ms;
+}

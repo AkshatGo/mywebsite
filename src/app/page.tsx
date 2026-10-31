@@ -7,6 +7,7 @@ import { Hero } from "@/components/hero/Hero";
 import { LaboratoryExplorer } from "@/components/laboratories/LaboratoryExplorer";
 import { ProjectCard } from "@/components/projects/ProjectCard";
 import { ResearchList } from "@/components/research/ResearchList";
+import { Terminal } from "@/components/terminal/Terminal";
 import { Timeline } from "@/components/timeline/Timeline";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section } from "@/components/ui/Section";
@@ -189,6 +190,40 @@ export default function HomePage() {
         }
       >
         <AbilityCard />
+      </Section>
+
+      <Section
+        id="terminal"
+        index="07"
+        label="Terminal"
+        title="Read the machine."
+        lede={
+          <p>
+            An optional way in for people who prefer asking to scrolling. It reads
+            the same content as the rest of the site and executes nothing.
+          </p>
+        }
+      >
+        <div className="mt-12 grid gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-8">
+            <Terminal />
+          </div>
+
+          <div className="lg:col-span-3 lg:col-start-10">
+            <p className="mono-label">Commands</p>
+            <ul className="mt-4 space-y-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink3">
+              {["help", "about", "projects", "skills", "research", "contact", "clear"].map(
+                (command) => (
+                  <li key={command}>{command}</li>
+                ),
+              )}
+            </ul>
+            <p className="mt-6 max-w-[32ch] text-sm leading-relaxed text-ink3">
+              Command history works with the arrow keys. Nothing is executed on a
+              server; the terminal only retrieves documented content.
+            </p>
+          </div>
+        </div>
       </Section>
 
       <ContactSection />

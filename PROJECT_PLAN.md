@@ -161,6 +161,6 @@ no invented content, no secrets in the client, mobile parity, honest test report
 | 1 MVP | ✅ complete | `feat: phase 1` |
 | 2 3D hero | ✅ complete | `feat: phase 2` |
 | 3 Laboratories | ✅ complete | `feat: phase 3` |
-| 4 Identity | ⏳ next | — |
+| 4 Identity | ✅ complete | `feat: phase 4` |
 | 5 Backend | ⏳ | — |
 | 6 Audit & deploy | ⏳ | — |

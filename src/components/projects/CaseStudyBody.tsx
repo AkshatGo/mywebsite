@@ -62,7 +62,7 @@ function PendingNote({
     <div
       className={cn(
         "border border-dashed border-line px-4 py-4",
-        "font-mono text-[11px] uppercase leading-relaxed tracking-[0.1em] text-ink3",
+        "font-mono text-[0.8125rem] leading-relaxed text-ink3",
         className,
       )}
     >
@@ -97,7 +97,7 @@ function DiagramPlaceholder({ label }: { label: string }) {
         <circle cx="324" cy="80" r="3" />
       </svg>
 
-      <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-ink3">
+      <p className="mt-3 font-mono text-[0.8125rem] text-ink3">
         {label} — awaiting verified design
       </p>
     </div>

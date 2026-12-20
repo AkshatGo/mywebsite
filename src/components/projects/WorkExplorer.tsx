@@ -61,7 +61,7 @@ export function WorkExplorer({ projects }: { projects: Project[] }) {
                 aria-pressed={filter === option.id}
                 className={cn(
                   "inline-flex items-center gap-2 border px-3 py-2",
-                  "font-mono text-[10px] uppercase tracking-[0.1em] transition-colors",
+                  "font-mono text-[0.8125rem] transition-colors",
                   filter === option.id
                     ? "border-linestrong bg-ink/[0.06] text-ink"
                     : "border-line text-ink3 hover:border-linestrong hover:text-ink2",

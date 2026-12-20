@@ -40,7 +40,10 @@ const TEXTURE_NAMES = [
   "plaster_albedo", "plaster_normal", "plaster_rough",
   "wool_albedo", "wool_normal", "wool_rough",
   "pages_albedo", "pages_normal",
+  // pale versions for the reading room; they share the relief maps above
+  "oak_pale_albedo", "ash_albedo",
 ] as const;
+const RELIEF_OF: Record<string, string> = { oak_pale: "oak_floor", ash: "walnut" };
 const TEXTURE_URLS = TEXTURE_NAMES.map((name) => `${BASE}/textures/${name}.webp`);
 const MODEL_URLS = [`${BASE}/models/bookcase.glb`, `${BASE}/models/book.glb`];
 
@@ -64,7 +67,8 @@ export function useLibraryAssets() {
       metres: number,
       options: THREE.MeshStandardMaterialParameters = {},
     ) => {
-      const take = (kind: string) => byName.get(`${stem}_${kind}`)?.clone();
+      const take = (kind: string) =>
+        byName.get(`${kind === "albedo" ? stem : (RELIEF_OF[stem] ?? stem)}_${kind}`)?.clone();
       const albedo = take("albedo");
       const normal = take("normal");
       const rough = take("rough");

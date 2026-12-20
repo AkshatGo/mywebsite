@@ -55,7 +55,7 @@ export default function AboutPage() {
               <p className="mono-label">Education</p>
               <p className="mt-3 text-sm text-ink">{education.institution}</p>
               <p className="mt-1 text-sm text-ink2">{education.degree}</p>
-              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink3">
+              <p className="mt-1 font-mono text-[0.8125rem] text-ink3">
                 {education.years}
               </p>
               <p className="mt-4 text-xs leading-relaxed text-ink3">
@@ -69,7 +69,7 @@ export default function AboutPage() {
               rel="noreferrer noopener"
               className="group mt-4 flex items-center justify-between border border-line px-5 py-4 transition-colors hover:border-linestrong"
             >
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink2">
+              <span className="font-mono text-[0.8125rem] text-ink2">
                 github.com/AkshatGo
               </span>
               <ArrowUpRight
@@ -121,7 +121,7 @@ export default function AboutPage() {
                   ))}
                 </ul>
               ) : (
-                <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.1em] text-ink3">
+                <p className="mt-4 font-mono text-[0.8125rem] text-ink3">
                   Awaiting verified stack
                 </p>
               )}
@@ -135,7 +135,7 @@ export default function AboutPage() {
             {interests.map((interest) => (
               <span
                 key={interest}
-                className="border border-line px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.1em] text-ink3"
+                className="border border-line px-3 py-1.5 font-mono text-[0.8125rem] text-ink3"
               >
                 {interest}
               </span>

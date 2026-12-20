@@ -1,7 +1,7 @@
 export const site = {
   name: "Akshat Godika",
   wordmark: "AKSHAT GODIKA",
-  studio: "Digital Workspace",
+  studio: "Case Files",
   tagline: "Building ideas into working systems.",
   positioning:
     "Software engineer · AI/ML explorer · Researcher · Experimenter",
@@ -16,7 +16,7 @@ export const site = {
     linkedin: null as string | null,
   },
   nav: [
-    { href: "/", label: "Library" },
+    { href: "/", label: "Reading room" },
     { href: "/work", label: "Work" },
     { href: "/research", label: "Research" },
     { href: "/about", label: "About" },

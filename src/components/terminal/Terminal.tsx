@@ -162,7 +162,7 @@ export function Terminal() {
             key={command}
             type="button"
             onClick={() => append(command)}
-            className="border border-line px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink3 transition-colors hover:border-linestrong hover:text-ink"
+            className="border border-line px-2 py-1 font-mono text-[0.8125rem] text-ink3 transition-colors hover:border-linestrong hover:text-ink"
           >
             {command}
           </button>

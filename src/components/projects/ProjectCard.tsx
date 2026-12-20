@@ -73,7 +73,7 @@ export function ProjectCard({
         ) : (
           <StatusBadge tone="active">{statusLabel[project.status]}</StatusBadge>
         )}
-        <span className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink3 transition-colors group-hover:text-ink">
+        <span className="flex items-center gap-2 font-mono text-[0.8125rem] text-ink3 transition-colors group-hover:text-ink">
           <span className="hidden sm:inline">Open case study</span>
           <ArrowUpRight
             aria-hidden="true"

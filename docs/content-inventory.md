@@ -59,3 +59,10 @@ Everything the site needs to be *true* rather than *plausible*. Items marked
 |---|---|---|
 | First contact for each skill (8 exhibits, 15 skills) | `src/data/exhibits.ts`, `src/data/dossiers.ts` | Pending — shown as "Not yet recorded" |
 | Contact email and LinkedIn URL | `src/lib/site.ts` | Pending |
+
+## December 2026 (reading room)
+
+- [ ] Email address (shown as "not published yet" on the letter)
+- [ ] LinkedIn URL (same)
+- [ ] "First learned" line for each skill in the card catalogue
+- [ ] Workbench demo: the old address is gone; add the new one to `projects.ts` when it exists

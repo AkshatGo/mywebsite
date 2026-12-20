@@ -12,7 +12,7 @@ The site is **content-driven**: all copy lives in `src/data/`, never inline in c
 
 ## Core principles
 
-1. Preserve the approved design direction (warm monochrome, editorial, architectural).
+1. Preserve the approved design direction (the bright reading room and its case files).
 2. Preserve existing working functionality. Justify every removal in the commit message.
 3. Never invent personal information, project results, metrics or achievements.
 4. Use labelled placeholders (`ContentStatus = "placeholder"`) until verified data exists.
@@ -25,12 +25,18 @@ The site is **content-driven**: all copy lives in `src/data/`, never inline in c
 
 ## Design rules
 
-- Background obsidian `#111110`, elevated `#191917` / `#20201D`.
-- Text warm ivory `#E9E5DA`; secondary `#A6A398`; muted `#77766F`.
-- Borders `rgba(235,231,220,0.15)`. No bright neon, no purple AI gradients.
-- Editorial serif display type, grotesque body, mono technical labels.
-- Architectural grid, asymmetric compositions, generous whitespace.
-- Purposeful motion only. No animation that obscures content.
+The site is a sunlit reading room where every project is a case file
+(see `docs/reading-room.md`). December 2026: the owner moved the direction from
+dark monochrome to bright and light.
+
+- Walls `#ECEEEA`, paper `#FBFBF7`, manila `#E4C789`, pale oak desk.
+- Ink is blue-black: `#1D2942`, secondary `#47526A`, muted `#5F687C`.
+- Stamp red `#B3302A` is only for rubber stamps (Unresolved) and pins.
+- Newsreader for reading and display; Courier Prime only for what is typed on a
+  case file (case numbers, dates, commit hashes, field labels).
+- No all-caps tracked labels, no glass panels: interface pieces are paper, card,
+  folder or brass label.
+- Purposeful motion only: the camera move, a folder opening. No animation that obscures content.
 
 ## Engineering rules
 
@@ -38,7 +44,8 @@ The site is **content-driven**: all copy lives in `src/data/`, never inline in c
 - Content/data in `src/data`, presentation in `src/components`, behaviour in `src/hooks`.
 - No hardcoded secrets. Server-only values stay server-side.
 - No dead buttons, no non-functional links.
-- No fake testimonials, stats, GitHub activity or publications.
+- No fake testimonials, stats, GitHub activity or publications. Commit evidence comes from
+  `scripts/evidence-snapshot.py` run against the real repositories.
 - No unexplained suppression of errors or `@ts-ignore`.
 - No giant monolithic components; split at natural boundaries.
 

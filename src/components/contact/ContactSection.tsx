@@ -44,7 +44,7 @@ export function ContactSection() {
             {site.links.email
               ? null
               : (
-                <span className="text-ink3/80 text-[10px] uppercase tracking-[0.1em]">
+                <span className="text-ink3/80 text-[0.8125rem]">
                   Add a verified address to enable direct mail.
                 </span>
               )}
@@ -68,7 +68,7 @@ export function ContactSection() {
 
             <div className="border-t border-line pt-5">
               <p className="mono-label">Response</p>
-              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink3">
+              <p className="mt-2 font-mono text-[0.8125rem] text-ink3">
                 Within a few days, when reachable
               </p>
             </div>

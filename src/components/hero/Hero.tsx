@@ -62,7 +62,7 @@ export function Hero() {
 
           <h1
             id="hero-title"
-            className="display mt-5 text-[clamp(3.2rem,14vw,9rem)] uppercase text-ink sm:mt-6"
+            className="display mt-5 text-[clamp(3.2rem,14vw,9rem)] text-ink sm:mt-6"
           >
             <span className="block">Akshat</span>
             <span className="block sm:pl-[13%]">Godika</span>

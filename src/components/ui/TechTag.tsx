@@ -10,7 +10,7 @@ export function TechTag({ children, className }: TechTagProps) {
     <span
       className={cn(
         "inline-flex items-center border border-line px-2 py-[3px]",
-        "font-mono text-[10px] uppercase leading-none tracking-[0.12em] text-ink3",
+        "font-mono text-[0.8125rem] leading-none text-ink3",
         className,
       )}
     >

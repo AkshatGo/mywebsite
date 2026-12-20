@@ -59,7 +59,7 @@ export function AbilityCard() {
               >
                 <div className="flex items-start justify-between gap-4">
                   <p className="mono-label">Identity — 2026</p>
-                  <span className="grid size-9 place-items-center border border-linestrong font-mono text-[11px] text-ink">
+                  <span className="grid size-9 place-items-center border border-linestrong font-mono text-[0.8125rem] text-ink">
                     AG
                   </span>
                 </div>
@@ -78,7 +78,7 @@ export function AbilityCard() {
                   {capabilityGroups[0]?.items.map((item) => (
                     <span
                       key={item}
-                      className="border border-line px-2 py-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink3"
+                      className="border border-line px-2 py-1 font-mono text-[0.8125rem] text-ink3"
                     >
                       {item}
                     </span>
@@ -118,7 +118,7 @@ export function AbilityCard() {
                             ))}
                           </ul>
                         ) : (
-                          <p className="font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-ink3">
+                          <p className="font-mono text-[0.8125rem] leading-relaxed text-ink3">
                             Awaiting verified stack
                           </p>
                         )}
@@ -143,7 +143,7 @@ export function AbilityCard() {
                     href={site.links.github}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink2 transition-colors hover:text-ink"
+                    className="inline-flex items-center gap-2 font-mono text-[0.8125rem] text-ink2 transition-colors hover:text-ink"
                   >
                     <GitBranch aria-hidden="true" className="size-3.5" />
                     github.com/AkshatGo
@@ -182,14 +182,14 @@ export function AbilityCard() {
 
           <div className="border-t border-line pt-5">
             <p className="mono-label">Tooling</p>
-            <p className="mt-2 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-ink3">
+            <p className="mt-2 font-mono text-[0.8125rem] leading-relaxed text-ink3">
               Awaiting verified stack
             </p>
           </div>
 
           <div className="border-t border-line pt-5">
             <p className="mono-label">Interaction</p>
-            <p className="mt-2 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-ink3">
+            <p className="mt-2 font-mono text-[0.8125rem] leading-relaxed text-ink3">
               Flip · keyboard · pointer tilt
             </p>
           </div>

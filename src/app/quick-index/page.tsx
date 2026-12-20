@@ -31,7 +31,7 @@ export default function QuickIndexPage() {
           GitHub <ArrowUpRight className="size-3.5" aria-hidden="true" />
         </a>
         <Link href="/" className="underline decoration-[#c9a45c] decoration-2 underline-offset-[6px] hover:text-[#c9a45c]">
-          Walk the library instead
+          Go to the reading room
         </Link>
       </p>
 

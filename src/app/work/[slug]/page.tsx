@@ -75,7 +75,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
         <div className="container-page">
           <Link
             href="/work"
-            className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink3 transition-colors hover:text-ink"
+            className="group inline-flex items-center gap-2 font-mono text-[0.8125rem] text-ink3 transition-colors hover:text-ink"
           >
             <ArrowLeft
               aria-hidden="true"
@@ -134,7 +134,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   href={project.links.github}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-ink2 transition-colors hover:text-ink"
+                  className="inline-flex items-center gap-2 font-mono text-[0.8125rem] text-ink2 transition-colors hover:text-ink"
                 >
                   <GitBranch aria-hidden="true" className="size-3.5" />
                   Repository
@@ -150,7 +150,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <div className="container-page py-[clamp(3rem,7vw,5rem)]">
         {project.contentStatus === "placeholder" && (
           <div className="mb-10 flex flex-col gap-3 border border-line bg-raised/40 px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-ink2">
+            <p className="font-mono text-[0.8125rem] text-ink2">
               This case study is being written
             </p>
             <p className="max-w-[62ch] text-sm leading-relaxed text-ink3">
@@ -169,7 +169,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                   <li key={section.key}>
                     <a
                       href={`#${caseStudyAnchor(section.key)}`}
-                      className="group flex items-baseline gap-3 font-mono text-[10px] uppercase tracking-[0.1em] text-ink3 transition-colors hover:text-ink"
+                      className="group flex items-baseline gap-3 font-mono text-[0.8125rem] text-ink3 transition-colors hover:text-ink"
                     >
                       <span className="text-ink3/60">{section.index}</span>
                       {section.short}
@@ -187,7 +187,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
                     ))}
                   </div>
                 ) : (
-                  <p className="mt-2 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-ink3">
+                  <p className="mt-2 font-mono text-[0.8125rem] leading-relaxed text-ink3">
                     Stack not documented yet
                   </p>
                 )}

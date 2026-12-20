@@ -1,0 +1,278 @@
+{
+  "capturedAt": "2026-12-20",
+  "repos": {
+    "pipelineiq": {
+      "repo": "AkshatGo/PipelineIQ",
+      "branch": "main",
+      "total": 33,
+      "first": "2026-09-26",
+      "last": "2026-12-17",
+      "activeDays": 3,
+      "byDay": {
+        "2026-09-26": 15,
+        "2026-09-27": 17,
+        "2026-12-17": 1
+      },
+      "recent": [
+        {
+          "sha": "fb2d22c",
+          "date": "2026-12-17",
+          "subject": "Make the pipeline production ready (#3)"
+        },
+        {
+          "sha": "6dba3d6",
+          "date": "2026-09-27",
+          "subject": "Add axios interceptor to handle 401 auth errors gracefully"
+        },
+        {
+          "sha": "43358ca",
+          "date": "2026-09-27",
+          "subject": "Fix build: remove yarn packageManager, simplify build scripts"
+        },
+        {
+          "sha": "37d1ade",
+          "date": "2026-09-27",
+          "subject": "Move vercel.json to frontend package root for Vercel rewrites"
+        },
+        {
+          "sha": "7f3c3af",
+          "date": "2026-09-27",
+          "subject": "Force rewrite redeploy"
+        },
+        {
+          "sha": "e7eb5a1",
+          "date": "2026-09-27",
+          "subject": "Force redeploy for vercel.json rewrites"
+        }
+      ]
+    },
+    "workbench": {
+      "repo": "AkshatGo/workbench",
+      "branch": "main",
+      "total": 23,
+      "first": "2026-12-16",
+      "last": "2026-12-16",
+      "activeDays": 1,
+      "byDay": {
+        "2026-12-16": 23
+      },
+      "recent": [
+        {
+          "sha": "108a590",
+          "date": "2026-12-16",
+          "subject": "Landing page redesign: animated build map, interactive step cards, modes, permission gate, theme switch"
+        },
+        {
+          "sha": "8ecdf2e",
+          "date": "2026-12-16",
+          "subject": "Portfolio: README, landing page with live demo, demo video"
+        },
+        {
+          "sha": "7b4fb83",
+          "date": "2026-12-16",
+          "subject": "Server image: PGlite is a runtime dependency (dev mode and simple self-hosting); keep CI container logs"
+        },
+        {
+          "sha": "3bb41da",
+          "date": "2026-12-16",
+          "subject": "Stage 6 (part 2): security review fixes, deploy files, docs, support"
+        },
+        {
+          "sha": "d7e002f",
+          "date": "2026-12-16",
+          "subject": "Stage 6 (part 1): server, accounts, payments, Pro credits, no-secrets guarantee"
+        },
+        {
+          "sha": "8f9e714",
+          "date": "2026-12-16",
+          "subject": "Stage 5: toolchain doctor, Windows hardening, installers, updates, crash reports"
+        }
+      ]
+    },
+    "labellens": {
+      "repo": "AkshatGo/food-label-scanner-backend",
+      "branch": "main",
+      "total": 33,
+      "first": "2026-09-17",
+      "last": "2026-09-21",
+      "activeDays": 5,
+      "byDay": {
+        "2026-09-17": 1,
+        "2026-09-18": 1,
+        "2026-09-19": 7,
+        "2026-09-20": 7,
+        "2026-09-21": 17
+      },
+      "recent": [
+        {
+          "sha": "f0b87a4",
+          "date": "2026-09-21",
+          "subject": "Bound rotation/crop OCR passes to the pixel budget"
+        },
+        {
+          "sha": "cc25568",
+          "date": "2026-09-21",
+          "subject": "Add keep-alive cron to prevent free-tier cold-start 502s"
+        },
+        {
+          "sha": "da598ce",
+          "date": "2026-09-21",
+          "subject": "Preserve nutrition plausibility review fields"
+        },
+        {
+          "sha": "ed4429d",
+          "date": "2026-09-21",
+          "subject": "Handle rotated mobile nutrition tables"
+        },
+        {
+          "sha": "87b8925",
+          "date": "2026-09-21",
+          "subject": "Close audit flaws: plausibility bounds + honest partial-read verdicts"
+        },
+        {
+          "sha": "f398d5d",
+          "date": "2026-09-21",
+          "subject": "Show personalized verdicts on review-flagged scans with honest gaps"
+        }
+      ]
+    },
+    "highlight-extractor": {
+      "repo": "AkshatGo/highlight-extractor",
+      "branch": "master",
+      "total": 18,
+      "first": "2026-08-22",
+      "last": "2026-08-26",
+      "activeDays": 3,
+      "byDay": {
+        "2026-08-22": 2,
+        "2026-08-23": 1,
+        "2026-08-26": 15
+      },
+      "recent": [
+        {
+          "sha": "099d8a3",
+          "date": "2026-08-26",
+          "subject": "Add prominent live demo badge to README"
+        },
+        {
+          "sha": "376948f",
+          "date": "2026-08-26",
+          "subject": "Update README with plain-English product explanation"
+        },
+        {
+          "sha": "eae87c8",
+          "date": "2026-08-26",
+          "subject": "Fix static file path resolution for Docker deployment"
+        },
+        {
+          "sha": "df7b286",
+          "date": "2026-08-26",
+          "subject": "Add web frontend with upload UI and results display"
+        },
+        {
+          "sha": "b835b6d",
+          "date": "2026-08-26",
+          "subject": "Fix Dockerfile: install highlight_extractor as Python package"
+        },
+        {
+          "sha": "eff57ba",
+          "date": "2026-08-26",
+          "subject": "Simplify Dockerfile: use gunicorn directly instead of startup script"
+        }
+      ]
+    },
+    "ibvap": {
+      "repo": "AkshatGo/IBVAP_SOLUTION",
+      "branch": "main",
+      "total": 53,
+      "first": "2026-08-29",
+      "last": "2026-09-06",
+      "activeDays": 5,
+      "byDay": {
+        "2026-08-29": 14,
+        "2026-08-30": 28,
+        "2026-08-31": 3,
+        "2026-09-05": 3,
+        "2026-09-06": 5
+      },
+      "recent": [
+        {
+          "sha": "997ba4e",
+          "date": "2026-09-06",
+          "subject": "fix: use browser camera (st.camera_input) instead of server-side cv2.VideoCapture(0)"
+        },
+        {
+          "sha": "bd6d9d5",
+          "date": "2026-09-06",
+          "subject": "Remove SIH_first_pitch/: superseded duplicate of pitch/"
+        },
+        {
+          "sha": "37a7038",
+          "date": "2026-09-06",
+          "subject": "Fix packages.txt for real: Community Cloud apt step has no comment support"
+        },
+        {
+          "sha": "c7dae04",
+          "date": "2026-09-06",
+          "subject": "Fix mojibake from previous commit (encoding, not content)"
+        },
+        {
+          "sha": "2a8453b",
+          "date": "2026-09-06",
+          "subject": "Fix Streamlit Cloud deploy: drop libglib2.0-0 from packages.txt"
+        },
+        {
+          "sha": "1f920da",
+          "date": "2026-09-05",
+          "subject": "fix: pin opencv-python<5 so ultralytics cannot pull OpenCV 5"
+        }
+      ]
+    },
+    "racksense": {
+      "repo": "AkshatGo/racksense",
+      "branch": "main",
+      "total": 2,
+      "first": "2026-11-24",
+      "last": "2026-11-24",
+      "activeDays": 1,
+      "byDay": {
+        "2026-11-24": 2
+      },
+      "recent": [
+        {
+          "sha": "39561fb",
+          "date": "2026-11-24",
+          "subject": "README: link the live Render deployment"
+        },
+        {
+          "sha": "fc69a49",
+          "date": "2026-11-24",
+          "subject": "RackSense: weight-sensing retail rack inventory and anti-theft dashboard"
+        }
+      ]
+    },
+    "pqbench": {
+      "repo": "AkshatGo/Cryptoreseacrh",
+      "branch": "main",
+      "total": 2,
+      "first": "2026-10-28",
+      "last": "2026-10-28",
+      "activeDays": 1,
+      "byDay": {
+        "2026-10-28": 2
+      },
+      "recent": [
+        {
+          "sha": "0f443a4",
+          "date": "2026-10-28",
+          "subject": "pqbench: classical vs post-quantum crypto benchmark suite"
+        },
+        {
+          "sha": "fbfa376",
+          "date": "2026-10-28",
+          "subject": "Initial commit"
+        }
+      ]
+    }
+  }
+}

@@ -29,7 +29,7 @@ const exhibitLetters = "ABCDEFGHIJ";
 function Stamp({ children, className = "" }: { children: string; className?: string }) {
   return (
     <span
-      className={`inline-block -rotate-[6deg] border-2 border-[#9e2b25] px-2 py-0.5 font-mono text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-[#9e2b25] opacity-85 ${className}`}
+      className={`inline-block -rotate-[6deg] border-2 border-[#9e2b25] px-2 py-0.5 font-mono text-[0.8125rem] font-medium text-[#9e2b25] opacity-85 ${className}`}
     >
       {children}
     </span>
@@ -57,7 +57,7 @@ function PageFrame({ children, number, side }: { children: React.ReactNode; numb
 
 function Header({ caseNo, book }: { caseNo: string; book: CaseBook }) {
   return (
-    <p className="flex items-center justify-between border-b border-[#2a241c]/25 pb-2 font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-[#6b5d4a]">
+    <p className="flex items-center justify-between border-b border-[#2a241c]/25 pb-2 font-mono text-[0.8125rem] text-[#6b5d4a]">
       <span>{book.title}</span>
       <span className="tabular-nums">{caseNo}</span>
     </p>
@@ -79,7 +79,7 @@ export function DossierPageView({
     return (
       <PageFrame number={number} side={side}>
         <div className="flex h-full flex-col justify-center py-8">
-          <p className="font-mono text-[0.8125rem] uppercase tracking-[0.12em] text-[#6b5d4a]">Akshat Godika · Library</p>
+          <p className="font-mono text-[0.8125rem] text-[#6b5d4a]">Akshat Godika · Library</p>
           <h2 className="mt-4 font-serif text-[clamp(2.2rem,4vw,3.2rem)] leading-[1] text-[#2a241c]">{page.book.title}</h2>
           <p className="mt-5 max-w-[42ch] text-[0.9375rem] leading-relaxed">{page.book.foreword}</p>
           <p className="mt-6 font-mono text-[0.8125rem] tabular-nums text-[#6b5d4a]">
@@ -124,20 +124,20 @@ export function DossierPageView({
         <dl className="mt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 border-y border-[#2a241c]/25 py-3">
           {dossier.fields.map((field) => (
             <div key={field.label} className="contents">
-              <dt className="font-mono text-[0.8125rem] uppercase tracking-[0.06em] text-[#6b5d4a]">{field.label}</dt>
+              <dt className="font-mono text-[0.8125rem] text-[#6b5d4a]">{field.label}</dt>
               <dd className="text-[0.9375rem] tabular-nums">{field.value}</dd>
             </div>
           ))}
         </dl>
         {dossier.opening.map((section) => (
           <section key={section.heading} className="mt-5">
-            <h4 className="font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-[#6b5d4a]">{section.heading}</h4>
+            <h4 className="font-mono text-[0.8125rem] text-[#6b5d4a]">{section.heading}</h4>
             <p className="mt-1.5 max-w-[60ch] text-[0.9375rem] leading-relaxed">{section.body}</p>
           </section>
         ))}
         {dossier.pending.map((item) => (
           <section key={item} className="mt-5">
-            <h4 className="font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-[#6b5d4a]">{item.split(":")[0]}</h4>
+            <h4 className="font-mono text-[0.8125rem] text-[#6b5d4a]">{item.split(":")[0]}</h4>
             <p className="mt-1.5 flex flex-wrap items-center gap-3 text-[0.9375rem] text-[#5a4c3a]">
               <span className="inline-block h-[1.1em] w-40 border-b border-dashed border-[#2a241c]/50" aria-hidden="true" />
               <Stamp>Not yet recorded</Stamp>
@@ -157,7 +157,7 @@ export function DossierPageView({
       {dossier.findings.map((section) => (
         <section key={section.heading} className="mt-5">
           <div className="flex items-center justify-between gap-3">
-            <h4 className="font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-[#6b5d4a]">{section.heading}</h4>
+            <h4 className="font-mono text-[0.8125rem] text-[#6b5d4a]">{section.heading}</h4>
             {section.stamp ? <Stamp>{section.stamp}</Stamp> : null}
           </div>
           <p className="mt-1.5 max-w-[60ch] text-[0.9375rem] leading-relaxed">{section.body}</p>
@@ -165,7 +165,7 @@ export function DossierPageView({
       ))}
       {dossier.exhibits.length ? (
         <section className="mt-6 border-t border-[#2a241c]/25 pt-4">
-          <h4 className="font-mono text-[0.8125rem] uppercase tracking-[0.08em] text-[#6b5d4a]">Exhibits</h4>
+          <h4 className="font-mono text-[0.8125rem] text-[#6b5d4a]">Exhibits</h4>
           <ul className="mt-2 flex flex-wrap gap-2">
             {dossier.exhibits.map((exhibit, index) => {
               const label = `Exhibit ${exhibitLetters[index] ?? index + 1}: ${exhibit.label}`;

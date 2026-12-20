@@ -34,7 +34,7 @@ export function ResearchList({ entries }: { entries: ResearchEntry[] }) {
                 </p>
               )}
               {!entry.methodology && (
-                <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.1em] text-ink3">
+                <p className="mt-4 font-mono text-[0.8125rem] text-ink3">
                   Method, findings and limitations — not yet published
                 </p>
               )}
@@ -46,7 +46,7 @@ export function ResearchList({ entries }: { entries: ResearchEntry[] }) {
               </StatusBadge>
 
               {entry.citation ? (
-                <p className="max-w-[34ch] font-mono text-[10px] leading-relaxed tracking-[0.06em] text-ink3">
+                <p className="max-w-[34ch] font-mono text-[0.8125rem] leading-relaxed text-ink3">
                   {entry.citation}
                 </p>
               ) : (
@@ -56,7 +56,7 @@ export function ResearchList({ entries }: { entries: ResearchEntry[] }) {
               {entry.projectSlug && (
                 <Link
                   href={`/work/${entry.projectSlug}`}
-                  className="group inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink2 transition-colors hover:text-ink"
+                  className="group inline-flex items-center gap-1.5 font-mono text-[0.8125rem] text-ink2 transition-colors hover:text-ink"
                 >
                   Related project
                   <ArrowUpRight

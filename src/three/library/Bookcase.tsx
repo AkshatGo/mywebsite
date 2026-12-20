@@ -7,7 +7,7 @@ import type { LibraryShelf } from "@/data/library";
 
 import { plateTexture, spineFoil } from "./canvasTextures";
 import { BOOK_REF, CASE_DEPTH } from "./layout";
-import { placeBooks, type PlacedBook } from "./placement";
+import { placeBooks, type PlacementOptions, type PlacedBook } from "./placement";
 import type { LibraryAssets } from "./useLibraryAssets";
 
 /**
@@ -61,14 +61,18 @@ export function Bookcase({
   assets,
   fonts,
   shadows,
+  placement,
+  plate: showPlate = true,
 }: {
   shelf: LibraryShelf;
   index: number;
   assets: LibraryAssets;
   fonts: { serif: string; mono: string };
   shadows: boolean;
+  placement?: PlacementOptions;
+  plate?: boolean;
 }) {
-  const books = useMemo(() => placeBooks(shelf, index), [shelf, index]);
+  const books = useMemo(() => placeBooks(shelf, index, placement), [shelf, index, placement]);
   const covers = useRef<THREE.InstancedMesh>(null);
   const pages = useRef<THREE.InstancedMesh>(null);
   const bands = useRef<THREE.InstancedMesh>(null);
@@ -147,9 +151,11 @@ export function Bookcase({
     <group>
       <mesh geometry={geometry.bookcase} material={materials.walnut} castShadow={shadows} receiveShadow />
       <mesh geometry={geometry.back} material={materials.walnutBack} receiveShadow />
-      <mesh position={[0, 4.2, CASE_DEPTH / 2 + 0.006]} material={plate}>
-        <boxGeometry args={[1.25, 0.2, 0.012]} />
-      </mesh>
+      {showPlate && (
+        <mesh position={[0, 4.2, CASE_DEPTH / 2 + 0.006]} material={plate}>
+          <boxGeometry args={[1.25, 0.2, 0.012]} />
+        </mesh>
+      )}
       <instancedMesh
         ref={covers}
         args={[geometry.cover, materials.leather, books.length]}

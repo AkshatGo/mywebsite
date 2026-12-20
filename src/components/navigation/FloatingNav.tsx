@@ -102,7 +102,7 @@ export function FloatingNav() {
               className="group flex items-center gap-2.5"
               aria-label="Akshat Godika — home"
             >
-              <span className="grid size-7 place-items-center border border-line font-mono text-[10px] tracking-[0.08em] text-ink2 transition-colors group-hover:border-linestrong group-hover:text-ink">
+              <span className="grid size-7 place-items-center border border-line font-mono text-[0.8125rem] text-ink2 transition-colors group-hover:border-linestrong group-hover:text-ink">
                 AG
               </span>
               <span className="mono-label hidden text-ink2 transition-colors group-hover:text-ink sm:block">
@@ -119,7 +119,7 @@ export function FloatingNav() {
                       aria-current={isActive(item.href) ? "page" : undefined}
                       className={cn(
                         "relative inline-flex items-center px-3 py-2",
-                        "font-mono text-[11px] uppercase tracking-[0.14em] transition-colors",
+                        "font-mono text-[0.8125rem] transition-colors",
                         isActive(item.href)
                           ? "text-ink"
                           : "text-ink3 hover:text-ink2",
@@ -137,7 +137,7 @@ export function FloatingNav() {
                 href={site.links.github}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="hidden items-center gap-1.5 px-2 py-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink3 transition-colors hover:text-ink sm:inline-flex"
+                className="hidden items-center gap-1.5 px-2 py-2 font-mono text-[0.8125rem] text-ink3 transition-colors hover:text-ink sm:inline-flex"
               >
                 <GitBranch aria-hidden="true" className="size-3.5" />
                 <span>GitHub</span>
@@ -208,7 +208,7 @@ export function FloatingNav() {
                   href={site.links.github}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-ink2"
+                  className="inline-flex items-center gap-2 font-mono text-[0.8125rem] text-ink2"
                 >
                   <GitBranch aria-hidden="true" className="size-4" />
                   github.com/AkshatGo

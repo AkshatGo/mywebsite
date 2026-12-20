@@ -85,8 +85,9 @@ export const projects: Project[] = [
     status: "shipped",
     tech: ["TypeScript", "Electron", "React", "Node.js", "tree-sitter", "Git"],
     links: {
+      // The old demo address (workbench-demo.vercel.app/demo/) returned 404 on
+      // 2026-12-20 and the domain now serves another app, so it is not linked.
       github: "https://github.com/AkshatGo/workbench",
-      demo: "https://workbench-demo.vercel.app/demo/",
     },
     contentStatus: "verified",
     featured: true,

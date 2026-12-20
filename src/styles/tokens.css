@@ -1,20 +1,29 @@
 :root {
-  /* Surfaces */
-  --bg: #111110;
-  --bg-raised: #191917;
-  --surface: #20201d;
+  /* Surfaces: a north-lit reading room. Limewashed walls, paper on top. */
+  --bg: #eceeea;
+  --bg-raised: #f8f8f4;
+  --surface: #e2e5e0;
+  --paper: #fbfbf7;
 
-  /* Ink */
-  --ink: #e9e5da;
-  --ink-2: #a6a398;
-  --ink-3: #77766f;
+  /* Ink: blue-black fountain-pen ink */
+  --ink: #1d2942;
+  --ink-2: #47526a;
+  --ink-3: #5f687c;
 
   /* Lines */
-  --line: rgba(235, 231, 220, 0.15);
-  --line-strong: rgba(235, 231, 220, 0.32);
+  --line: rgba(29, 41, 66, 0.14);
+  --line-strong: rgba(29, 41, 66, 0.32);
 
-  /* Focus (only permitted warm accent) */
-  --focus: #f2c879;
+  /* Objects in the room */
+  --manila: #e4c789;
+  --manila-deep: #c9a65f;
+  --oak: #c9aa80;
+  --brass: #94762f;
+  /* Rubber-stamp red: only for stamps (unresolved, filed) */
+  --stamp: #b3302a;
+
+  /* Focus */
+  --focus: #1f4fbf;
 
   /* Layout */
   --gutter: clamp(1.25rem, 5vw, 4rem);

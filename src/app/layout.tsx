@@ -1,41 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
+import { Courier_Prime, Newsreader } from "next/font/google";
 import "./globals.css";
 
 import { Footer } from "@/components/layout/Footer";
 import { Grain } from "@/components/layout/Grain";
-import { GridOverlay } from "@/components/layout/GridOverlay";
 import { FloatingNav } from "@/components/navigation/FloatingNav";
 import { site } from "@/lib/site";
 
-const inter = Inter({
+// One family for reading and display, one typewriter for what is typed on a case file.
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const instrument = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
   style: ["normal", "italic"],
-  variable: "--font-instrument",
+  axes: ["opsz"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
-const jetbrains = JetBrains_Mono({
+const courier = Courier_Prime({
   subsets: ["latin"],
-  variable: "--font-jetbrains",
+  weight: ["400", "700"],
+  variable: "--font-courier",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Akshat Godika — Digital Workspace",
+    default: "Akshat Godika — Case Files",
     template: "%s — Akshat Godika",
   },
   description: site.description,
-  applicationName: "Akshat Godika — Digital Workspace",
+  applicationName: "Akshat Godika — Case Files",
   authors: [{ name: site.name, url: site.links.github }],
   creator: site.name,
   keywords: [
@@ -49,13 +44,13 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: "Akshat Godika",
-    title: "Akshat Godika — Digital Workspace",
+    title: "Akshat Godika — Case Files",
     description: site.description,
     url: site.url,
   },
   twitter: {
     card: "summary_large_image",
-    title: "Akshat Godika — Digital Workspace",
+    title: "Akshat Godika — Case Files",
     description: site.description,
   },
   robots: {
@@ -65,8 +60,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#111110",
-  colorScheme: "dark",
+  themeColor: "#eceeea",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -77,7 +72,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${instrument.variable} ${jetbrains.variable}`}
+      className={`${newsreader.variable} ${courier.variable}`}
     >
       <body className="min-h-svh bg-bg text-ink antialiased">
         <a href="#main" className="skip-link">
@@ -85,7 +80,6 @@ export default function RootLayout({
         </a>
         <span id="top" aria-hidden="true" />
 
-        <GridOverlay />
         <Grain />
         <FloatingNav />
 

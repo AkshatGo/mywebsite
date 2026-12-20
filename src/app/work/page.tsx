@@ -36,7 +36,7 @@ export default function WorkPage() {
           <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
             <Link
               href="/"
-              className="group inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-ink2 transition-colors hover:text-ink"
+              className="group inline-flex items-center gap-2 font-mono text-[0.8125rem] text-ink2 transition-colors hover:text-ink"
             >
               <ArrowLeft
                 aria-hidden="true"

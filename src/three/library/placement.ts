@@ -34,10 +34,27 @@ const leathers = [
 
 const GAP = 0.004;
 
-export function placeBooks(shelf: LibraryShelf, shelfIndex: number): PlacedBook[] {
+/** Faded cloth bindings for the sunlit reading room. */
+const cloths = [
+  "#8fa38f", "#b7a27c", "#9aa9b8", "#c9b99a", "#7f8f7a", "#a8846a",
+  "#d8cdb6", "#6f7f8f", "#b48d74", "#9c9a86", "#e2d8c3", "#5f6f66",
+];
+
+export interface PlacementOptions {
+  /** Share of each bay that plain volumes fill, 0 to 1. */
+  fill?: number;
+  /** Lighter cloth bindings instead of dark leather. */
+  palette?: "leather" | "cloth";
+  /** Leave the top board empty. */
+  clearTop?: boolean;
+}
+
+export function placeBooks(shelf: LibraryShelf, shelfIndex: number, options: PlacementOptions = {}): PlacedBook[] {
+  const { fill = 1, palette = "leather", clearTop = false } = options;
   const random = seeded(1009 + shelfIndex * 7919);
   const placed: PlacedBook[] = [];
-  const pick = () => leathers[Math.floor(random() * leathers.length)] ?? "#4a3526";
+  const colours = palette === "cloth" ? cloths : leathers;
+  const pick = () => colours[Math.floor(random() * colours.length)] ?? "#4a3526";
 
   // Bays in the order the titled books fill them: the panel sits on the far
   // side of the screen, so titles start in the bay nearest the viewer's eye.
@@ -92,7 +109,11 @@ export function placeBooks(shelf: LibraryShelf, shelfIndex: number): PlacedBook[
   BOARDS.forEach((_, boardIndex) => {
     BAYS.forEach((__, bay) => {
       const top = boardIndex === BOARDS.length - 1;
-      const limit = bayEnd(bay) - (top ? 0.9 + random() * 0.5 : 0);
+      if (top && clearTop) return;
+      const start = BAYS[bay]?.start ?? 0;
+      const span = bayEnd(bay) - start;
+      const share = fill >= 1 ? 1 : Math.max(0, Math.min(1, fill * (0.6 + random() * 0.8)));
+      const limit = Math.min(bayEnd(bay) - (top ? 0.9 + random() * 0.5 : 0), start + span * share);
       while ((cursor[boardIndex]?.[bay] ?? 0) < limit - 0.08) {
         const roll = random();
         const x = cursor[boardIndex]?.[bay] ?? 0;

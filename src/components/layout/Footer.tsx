@@ -3,11 +3,12 @@ import { ArrowUp, GitBranch } from "lucide-react";
 import { site } from "@/lib/site";
 
 const footerNav = [
-  { href: "/#work", label: "Work" },
-  { href: "/#laboratories", label: "Laboratories" },
-  { href: "/#research", label: "Research" },
+  { href: "/", label: "Library" },
+  { href: "/work", label: "Work" },
+  { href: "/research", label: "Research" },
   { href: "/about", label: "About" },
-  { href: "/#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
+  { href: "/quick-index", label: "Quick index" },
 ];
 
 export function Footer() {

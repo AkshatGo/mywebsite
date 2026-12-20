@@ -64,3 +64,16 @@ so no page layer (the nav) can sit above them.
   marked blank (`firstContact: null`, dossier `pending`) until the owner
   writes it. Fill `firstContact` in `src/data/exhibits.ts`; add a
   `firstContact` source for skills in `src/data/dossiers.ts`.
+
+## Realistic rebuild (December 2026)
+
+The first version drew the room from flat-coloured boxes. It now uses real assets:
+
+- **Models**: `assets/model_library.py` (Blender 5.x `bpy`) builds the walnut bookcase (plinth, crown, fluted pilasters, lipped boards) and a book with a rounded spine and a separate page block, exported as `public/library/models/*.glb` with world-unit UVs.
+- **Materials**: `assets/make_textures.py` generates tileable albedo, normal and roughness maps (oak floor, walnut, leather, plaster, wool runner, page edges) into `public/library/textures/`. Rendered with `MeshStandardMaterial`; leather is tinted per book through instance colours.
+- **Light**: image-based lighting from the CC0 HDRI "Quarry 01" by Poly Haven (polyhaven.com, CC0), plus a sun with shadows, rect-area lights at each window and the hall skylight.
+- **Camera effects** (`@react-three/postprocessing`): ambient occlusion, bloom on the windows, AgX tone mapping, vignette and grain. A frame-time monitor drops to a light tier on slow machines; `?quality=high|low` forces a tier.
+- **Phones and no-WebGL**: `public/library/stills/*.webp` are portrait renders of the same scene at each stop (captured with `assets/capture_stills.py`), cross-faded as you scroll.
+- `assets/check_render.py` renders a Cycles reference image of the bookcase to compare against the browser.
+
+Asset budget: about 3 MB for models, textures and HDRI; 360 KB for the phone stills.

@@ -52,3 +52,10 @@ Everything the site needs to be *true* rather than *plausible*. Items marked
 | Architecture diagrams | Generated | Authored as SVG/CSS from case-study text |
 | OG image | Generated at build | `app/opengraph-image.tsx` |
 | Favicon | Generated | `icon.svg` monogram |
+
+## Library (December 2026)
+
+| Item | Where | Status |
+|---|---|---|
+| First contact for each skill (8 exhibits, 15 skills) | `src/data/exhibits.ts`, `src/data/dossiers.ts` | Pending — shown as "Not yet recorded" |
+| Contact email and LinkedIn URL | `src/lib/site.ts` | Pending |

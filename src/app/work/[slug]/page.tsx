@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUpRight, GitBranch } from "lucide-react";
 
+import { CaseFileButton } from "@/components/book/CaseFileButton";
 import { CaseStudyBody } from "@/components/projects/CaseStudyBody";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { TechTag } from "@/components/ui/TechTag";
@@ -56,6 +57,18 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
     projects[(position - 1 + projects.length) % projects.length] ?? project;
   const next = projects[(position + 1) % projects.length] ?? project;
 
+  // A verified study shows only the sections that are documented; a
+  // placeholder study keeps the full outline so the gaps stay visible.
+  const sections =
+    project.contentStatus === "verified"
+      ? caseStudySections
+          .filter((section) => project.caseStudy[section.key])
+          .map((section, position) => ({
+            ...section,
+            index: String(position + 1).padStart(2, "0"),
+          }))
+      : caseStudySections;
+
   return (
     <article>
       <header className="border-b border-line pb-[clamp(2.5rem,5vw,4rem)] pt-28 sm:pt-32">
@@ -83,6 +96,10 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </h1>
 
           <p className="prose-body mt-5 text-ink2">{project.summary}</p>
+
+          <div className="mt-7">
+            <CaseFileButton slug={project.slug} />
+          </div>
 
           <dl className="mt-10 grid gap-px border-t border-line bg-line sm:grid-cols-4">
             <MetaCell label="Status">
@@ -148,7 +165,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
             <div className="lg:sticky lg:top-28">
               <p className="mono-label">In this study</p>
               <ol className="mt-4 space-y-2">
-                {caseStudySections.map((section) => (
+                {sections.map((section) => (
                   <li key={section.key}>
                     <a
                       href={`#${caseStudyAnchor(section.key)}`}
@@ -179,7 +196,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </aside>
 
           <div className="lg:col-span-8 lg:col-start-5">
-            <CaseStudyBody caseStudy={project.caseStudy} />
+            <CaseStudyBody caseStudy={project.caseStudy} sections={sections} />
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               {project.links.demo ? (

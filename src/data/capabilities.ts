@@ -1,37 +1,47 @@
 import type { CapabilityGroup } from "@/types/content";
 
 /**
- * Domains and approach are taken from the brief's positioning.
- * Specific tooling is intentionally withheld until it is verified.
+ * Every tool listed here is used in at least one public project.
  */
 export const capabilityGroups: CapabilityGroup[] = [
   {
-    label: "Disciplines",
+    label: "Languages",
+    items: ["Python", "TypeScript", "JavaScript", "Java", "SQL"],
+  },
+  {
+    label: "ML & AI",
     items: [
-      "Software engineering",
-      "AI & machine learning",
-      "Research & experimentation",
-      "IoT & embedded systems",
+      "PyTorch",
+      "Hugging Face Transformers",
+      "faster-whisper",
+      "pyannote.audio",
+      "YOLOv8",
+      "OpenCV",
+      "Tesseract OCR",
+      "librosa",
+      "NLTK & spaCy",
+      "LLM gateways & MCP",
     ],
   },
   {
-    label: "Approach",
+    label: "Engineering",
     items: [
-      "Problem framing",
-      "Prototyping",
-      "Evaluation",
-      "Creative technology",
+      "FastAPI & WebSockets",
+      "React & Next.js",
+      "Electron",
+      "MongoDB & PostgreSQL",
+      "Redis & Celery",
+      "Docker",
+      "GitHub Actions CI",
+      "Render & Vercel",
     ],
-  },
-  {
-    label: "Tooling",
-    items: [],
   },
 ];
 
 export const interests = [
-  "Intelligent systems",
-  "Applied research",
-  "Human–computer interaction",
-  "Physical computing",
+  "AI agent safety",
+  "Speech & vision ML",
+  "Developer tools",
+  "Applied cryptography",
+  "Edge AI & IoT",
 ];

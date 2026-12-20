@@ -39,6 +39,8 @@ export interface Project {
   };
   contentStatus: ContentStatus;
   featured: boolean;
+  /** Automated tests in the repository, when counted. */
+  tests?: number;
   caseStudy: CaseStudy;
 }
 

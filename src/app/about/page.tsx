@@ -7,6 +7,7 @@ import { Timeline } from "@/components/timeline/Timeline";
 import { Section } from "@/components/ui/Section";
 import { capabilityGroups, interests } from "@/data/capabilities";
 import { timeline } from "@/data/timeline";
+import { bio, education } from "@/data/about";
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -24,9 +25,8 @@ export default function AboutPage() {
         title="Engineer first, experimenter always."
         lede={
           <p>
-            {site.name} works across software engineering, machine learning,
-            research and embedded systems. The common thread is the same: take an
-            unclear problem and make it into something that runs.
+            {site.name} is a third-year computer science student who builds AI
+            systems end to end, and learns by shipping them.
           </p>
         }
       />
@@ -35,7 +35,7 @@ export default function AboutPage() {
         id="profile"
         index="01"
         label="Profile"
-        title="What this practice is for."
+        title="Learning by building."
         lede={
           <p>
             Curiosity is cheap. The work here is about turning it into systems that
@@ -45,26 +45,21 @@ export default function AboutPage() {
       >
         <div className="mt-12 grid gap-10 lg:grid-cols-12">
           <div className="prose-body space-y-4 lg:col-span-7">
-            <p>
-              The portfolio is organised as a laboratory rather than a résumé:
-              four disciplines, one practice. Software engineering provides the
-              structure, machine learning the questions, research the evidence and
-              embedded systems the reminder that the physical world does not
-              negotiate.
-            </p>
-            <p>
-              Projects are documented as case studies — problem, motivation,
-              architecture, method, results, limitations. Where a detail does not
-              exist yet, the page says so instead of filling the gap.
-            </p>
+            {bio.map((paragraph) => (
+              <p key={paragraph.slice(0, 24)}>{paragraph}</p>
+            ))}
           </div>
 
           <div className="lg:col-span-4 lg:col-start-9">
-            <div className="border border-dashed border-line p-5">
-              <p className="mono-label">Long-form biography</p>
-              <p className="mt-3 text-sm leading-relaxed text-ink3">
-                Awaiting a verified personal narrative — education, background and
-                the path into engineering.
+            <div className="border border-line p-5">
+              <p className="mono-label">Education</p>
+              <p className="mt-3 text-sm text-ink">{education.institution}</p>
+              <p className="mt-1 text-sm text-ink2">{education.degree}</p>
+              <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.1em] text-ink3">
+                {education.years}
+              </p>
+              <p className="mt-4 text-xs leading-relaxed text-ink3">
+                {education.coursework.join(" · ")}
               </p>
             </div>
 
@@ -108,9 +103,8 @@ export default function AboutPage() {
         title="What is actually claimed."
         lede={
           <p>
-            Disciplines and approach come from the practice itself. Tooling stays
-            unlisted until it is verified — an empty list is more honest than a
-            padded one.
+            Every tool below is used in at least one public project, so each one
+            can be checked against real code.
           </p>
         }
       >

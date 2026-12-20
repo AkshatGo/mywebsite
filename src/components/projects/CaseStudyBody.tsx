@@ -2,13 +2,21 @@ import type { CaseStudy } from "@/types/content";
 import {
   caseStudyAnchor,
   caseStudySections,
+  type CaseStudySection,
 } from "@/data/case-study-sections";
 import { cn } from "@/lib/cn";
 
-export function CaseStudyBody({ caseStudy }: { caseStudy: CaseStudy }) {
+export function CaseStudyBody({
+  caseStudy,
+  sections = caseStudySections,
+}: {
+  caseStudy: CaseStudy;
+  /** Sections to render; verified studies pass only the documented ones. */
+  sections?: CaseStudySection[];
+}) {
   return (
     <div className="border-t border-line">
-      {caseStudySections.map((section) => {
+      {sections.map((section) => {
         const content = caseStudy[section.key];
         const isDiagram = section.key === "architecture";
 

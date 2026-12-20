@@ -296,3 +296,38 @@
   }
 }
 
+
+/* ---- Library: the floating book ---- */
+@keyframes book-turn {
+  from { transform: rotateX(-8deg) rotateY(0deg); }
+  to { transform: rotateX(-8deg) rotateY(360deg); }
+}
+
+@keyframes book-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.book-turn { animation: book-turn 12s linear infinite; }
+.book-float { animation: book-float 6s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .book-turn { animation: none; transform: rotateX(-8deg) rotateY(-28deg); }
+  .book-float { animation: none; }
+}
+
+/* ---- Library: page turns ---- */
+@keyframes leaf-forward {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(-180deg); }
+}
+
+@keyframes leaf-back {
+  from { transform: rotateY(0deg); }
+  to { transform: rotateY(180deg); }
+}
+
+@keyframes leaf-in {
+  from { transform: rotateY(-180deg); }
+  to { transform: rotateY(0deg); }
+}

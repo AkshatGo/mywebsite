@@ -18,12 +18,12 @@ export default function WorkPage() {
       <PageHeader
         index="W"
         label="Work index"
-        title="Four projects, four ways in."
+        title="Eight projects, all of them running."
         lede={
           <p>
-            Each case study follows the same structure: problem, motivation,
-            architecture, method, implementation, results, limitations and what
-            comes next. Where a detail is unverified, the page says so.
+            Each case study follows the same structure: problem, architecture,
+            method, implementation, results and limitations. Only what the code
+            and its tests can back up is written down.
           </p>
         }
         meta={`${projects.length} projects`}

@@ -17,7 +17,7 @@ export interface CommandResult {
 const HELP_LINES = [
   "available commands",
   "  about      who this is",
-  "  projects   four case studies",
+  "  projects   eight case studies",
   "  skills     disciplines and approach",
   "  research   current investigations",
   "  contact    channels that exist",

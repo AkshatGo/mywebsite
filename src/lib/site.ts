@@ -6,7 +6,7 @@ export const site = {
   positioning:
     "Software engineer · AI/ML explorer · Researcher · Experimenter",
   description:
-    "I'm an engineer and experimenter interested in software, intelligent systems, research and turning complex problems into working prototypes.",
+    "Third-year CS student building AI systems end to end: agent safety, CI/CD intelligence, speech and vision ML, and edge AI. Open to data science, ML and backend internships.",
   disciplineLine: "Form / Logic / Experimentation",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
   /** Verified links only. */
@@ -16,11 +16,11 @@ export const site = {
     linkedin: null as string | null,
   },
   nav: [
-    { href: "/#work", label: "Work" },
-    { href: "/#laboratories", label: "Laboratories" },
-    { href: "/#research", label: "Research" },
+    { href: "/", label: "Library" },
+    { href: "/work", label: "Work" },
+    { href: "/research", label: "Research" },
     { href: "/about", label: "About" },
-    { href: "/#contact", label: "Contact" },
+    { href: "/contact", label: "Contact" },
   ],
   /**
    * Master switch for the placeholder content system. When the real

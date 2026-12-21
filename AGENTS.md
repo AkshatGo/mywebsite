@@ -25,12 +25,13 @@ The site is **content-driven**: all copy lives in `src/data/`, never inline in c
 
 ## Design rules
 
-The site is a sunlit reading room where every project is a case file
+The site is a sunlit, oak-panelled study where every project is a case file
 (see `docs/reading-room.md`). December 2026: the owner moved the direction from
-dark monochrome to bright and light.
+dark monochrome to bright and light, then asked for it realistic and woody.
 
-- Walls `#ECEEEA`, paper `#FBFBF7`, manila `#E4C789`, pale oak desk.
-- Ink is blue-black: `#1D2942`, secondary `#47526A`, muted `#5F687C`.
+- Plaster `#F2EADC`, paper `#FDFAF3`, manila `#E4C789`, walnut desk `#5B3A22`,
+  oak panelling and trim. Real wood textures (`assets/make_wood.py`), not flat colour.
+- Ink is walnut-brown: `#2A1E15`, secondary `#57443A`, muted `#6C5949`.
 - Stamp red `#B3302A` is only for rubber stamps (Unresolved) and pins.
 - Newsreader for reading and display; Courier Prime only for what is typed on a
   case file (case numbers, dates, commit hashes, field labels).

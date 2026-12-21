@@ -1,23 +1,24 @@
 :root {
-  /* Surfaces: a north-lit reading room. Limewashed walls, paper on top. */
-  --bg: #eceeea;
-  --bg-raised: #f8f8f4;
-  --surface: #e2e5e0;
-  --paper: #fbfbf7;
+  /* Surfaces: a panelled study. Warm plaster walls, paper on top. */
+  --bg: #f2eadc;
+  --bg-raised: #faf5ec;
+  --surface: #e9dcc6;
+  --paper: #fdfaf3;
 
-  /* Ink: blue-black fountain-pen ink */
-  --ink: #1d2942;
-  --ink-2: #47526a;
-  --ink-3: #5f687c;
+  /* Ink: deep walnut-brown, like iron-gall ink on cream paper */
+  --ink: #2a1e15;
+  --ink-2: #57443a;
+  --ink-3: #6c5949;
 
   /* Lines */
-  --line: rgba(29, 41, 66, 0.14);
-  --line-strong: rgba(29, 41, 66, 0.32);
+  --line: rgba(60, 38, 20, 0.16);
+  --line-strong: rgba(60, 38, 20, 0.34);
 
   /* Objects in the room */
   --manila: #e4c789;
   --manila-deep: #c9a65f;
-  --oak: #c9aa80;
+  --oak: #9c6a3d;
+  --walnut: #5b3a22;
   --brass: #94762f;
   /* Rubber-stamp red: only for stamps (unresolved, filed) */
   --stamp: #b3302a;

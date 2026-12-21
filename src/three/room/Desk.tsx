@@ -192,7 +192,7 @@ function Lamp({ shadows }: { shadows: boolean }) {
 }
 
 function Chair({ shadows }: { shadows: boolean }) {
-  const wood = { color: "#d7bd96", roughness: 0.7 } as const;
+  const wood = { color: "#6b4126", roughness: 0.45 } as const;
   const legs: [number, number][] = [
     [-0.2, -0.19],
     [0.2, -0.19],
@@ -204,6 +204,10 @@ function Chair({ shadows }: { shadows: boolean }) {
       <mesh position={[0, 0.46, 0]} castShadow={shadows} receiveShadow>
         <boxGeometry args={[0.46, 0.04, 0.44]} />
         <meshStandardMaterial {...wood} />
+      </mesh>
+      <mesh position={[0, 0.49, 0]} castShadow={shadows} receiveShadow>
+        <boxGeometry args={[0.42, 0.03, 0.4]} />
+        <meshStandardMaterial color="#5a2a1c" roughness={0.55} />
       </mesh>
       {legs.map(([x, z]) => (
         <mesh key={`${x}${z}`} position={[x, 0.22, z]} castShadow={shadows}>
@@ -234,18 +238,18 @@ export function Desk({
   fonts: { serif: string; mono: string };
   shadows: boolean;
 }) {
-  // pale oak boards, the same wood as the floor but finer and lighter
+  // a walnut partners' desk with a green leather writing surface
   const top = useMemo(
-    () => assets.surface("ash", 1.4, 1.4, 1, { roughness: 0.8, normalScale: new THREE.Vector2(0.35, 0.35) }),
+    () =>
+      assets.surface("walnut", DESK.width, DESK.depth, 0.55, { normalScale: new THREE.Vector2(0.4, 0.4), envMapIntensity: 0.6 }),
+    [assets],
+  );
+  const carcass = useMemo(() => assets.surface("walnut", 0.46, 0.71, 0.55, { envMapIntensity: 0.6 }), [assets]);
+  const inlay = useMemo(
+    () => assets.surface("leather", 1, 1, 0.5, { color: new THREE.Color("#2c4a33"), roughness: 0.9, envMapIntensity: 0.25 }),
     [assets],
   );
   const labels = featuredProjects.slice(1, 3).map((project, index) => `CF-00${index + 2} ${project.title}`);
-  const legs: [number, number][] = [
-    [-DESK.width / 2 + 0.06, -DESK.depth / 2 + 0.06],
-    [DESK.width / 2 - 0.06, -DESK.depth / 2 + 0.06],
-    [-DESK.width / 2 + 0.06, DESK.depth / 2 - 0.06],
-    [DESK.width / 2 - 0.06, DESK.depth / 2 - 0.06],
-  ];
 
   return (
     <group>
@@ -253,11 +257,29 @@ export function Desk({
         <mesh position={[0, DESK.height - 0.025, 0]} material={top} castShadow={shadows} receiveShadow>
           <boxGeometry args={[DESK.width, 0.05, DESK.depth]} />
         </mesh>
-        {legs.map(([x, z]) => (
-          <mesh key={`${x}${z}`} position={[x, (DESK.height - 0.05) / 2, z]} material={top} castShadow={shadows}>
-            <boxGeometry args={[0.06, DESK.height - 0.05, 0.06]} />
+        <mesh position={[0, DESK.height + 0.0005, 0.02]} rotation={[-Math.PI / 2, 0, 0]} material={inlay} receiveShadow>
+          <planeGeometry args={[DESK.width - 0.24, DESK.depth - 0.22]} />
+        </mesh>
+        {/* drawer pedestals */}
+        {[-1, 1].map((side) => (
+          <mesh
+            key={side}
+            position={[side * (DESK.width / 2 - 0.25), (DESK.height - 0.05) / 2, 0]}
+            material={carcass}
+            castShadow={shadows}
+            receiveShadow
+          >
+            <boxGeometry args={[0.46, DESK.height - 0.05, DESK.depth - 0.06]} />
           </mesh>
         ))}
+        {[-1, 1].flatMap((side) =>
+          [0.18, 0.4, 0.6].map((y) => (
+            <mesh key={`${side}${y}`} position={[side * (DESK.width / 2 - 0.25), y, DESK.depth / 2 - 0.025]}>
+              <boxGeometry args={[0.08, 0.014, 0.014]} />
+              <meshStandardMaterial color="#c2a15a" metalness={0.9} roughness={0.3} />
+            </mesh>
+          )),
+        )}
         {/* apron and a drawer front */}
         <mesh position={[0, DESK.height - 0.11, DESK.depth / 2 - 0.04]} material={top} castShadow={shadows}>
           <boxGeometry args={[DESK.width - 0.14, 0.12, 0.02]} />

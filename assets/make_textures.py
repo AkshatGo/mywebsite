@@ -11,8 +11,9 @@ import numpy as np
 from PIL import Image
 from scipy.spatial import cKDTree
 
-OUT = Path(sys.argv[1])
-OUT.mkdir(parents=True, exist_ok=True)
+OUT = Path(sys.argv[1]) if __name__ == "__main__" else Path(".")
+if __name__ == "__main__":
+    OUT.mkdir(parents=True, exist_ok=True)
 rng = np.random.default_rng(7)
 
 
@@ -166,6 +167,8 @@ def pages(n=512):
     save("pages_normal", normal_from_height(lines * 0.8 + age * 0.2, 1.2))
 
 
-for make in (oak_floor, walnut, leather, plaster, wool, pages):
-    make()
-    print("made", make.__name__)
+if __name__ == "__main__":
+    # oak_floor and walnut are now made by make_wood.py; these stay for reference
+    for make in (leather, plaster, wool, pages):
+        make()
+        print("made", make.__name__)

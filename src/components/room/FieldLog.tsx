@@ -16,10 +16,13 @@ export function FieldLog() {
   return (
     <section id="field-log" aria-labelledby="field-log-title" className="linen-board scroll-mt-16">
       <div className="container-page py-20 sm:py-24">
-        <h2 id="field-log-title" className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none text-ink">
-          {fieldLogIntro.title}
-        </h2>
-        <p className="mt-3 max-w-[50ch] text-ink2">{fieldLogIntro.body}</p>
+        <div className="paper-note relative inline-block max-w-[30rem] rotate-[0.6deg] px-7 py-5">
+          <span aria-hidden="true" className="pin" />
+          <h2 id="field-log-title" className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none text-ink">
+            {fieldLogIntro.title}
+          </h2>
+          <p className="mt-2 text-ink2">{fieldLogIntro.body}</p>
+        </div>
         <ol className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
           {timeline.map((entry, index) => {
             const slug = related[entry.id];

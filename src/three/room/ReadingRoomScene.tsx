@@ -12,7 +12,7 @@ import { cssFont } from "../library/canvasTextures";
 import { Effects } from "../library/Effects";
 import { useLibraryAssets } from "../library/useLibraryAssets";
 import { Desk } from "./Desk";
-import { CAMERA_END, CAMERA_START, ROOM, WINDOWS, smooth } from "./layout";
+import { CAMERA_END, CAMERA_START, DESK, ROOM, WINDOWS, smooth } from "./layout";
 import { Pinboard } from "./Pinboard";
 import { RoomShell } from "./RoomShell";
 
@@ -28,8 +28,8 @@ type Quality = "high" | "low";
 type Fonts = { serif: string; mono: string };
 
 const SKY = "/library/env/quarry_01_1k.hdr";
-const SUNLIGHT = "#fffaf3";
-const SPARSE = { fill: 0.55, palette: "cloth", clearTop: true } as const;
+const SUNLIGHT = "#ffe7c4";
+const SHELVES = { fill: 0.85, palette: "leather" } as const;
 
 function applyRenderer(gl: THREE.WebGLRenderer, shadows: boolean) {
   gl.shadowMap.enabled = shadows;
@@ -74,13 +74,13 @@ function Daylight({ shadows }: { shadows: boolean }) {
 
   return (
     <>
-      <hemisphereLight args={["#f6f9ff", "#e4ddd0", 0.75]} />
+      <hemisphereLight args={["#fbf4ea", "#8a6440", 0.6]} />
       {/* morning sun through the far windows */}
       <directionalLight
         ref={sun}
         position={[-2.6, 6.2, -12]}
         color={SUNLIGHT}
-        intensity={4.2}
+        intensity={3.1}
         castShadow={shadows}
         shadow-mapSize-width={2048}
         shadow-mapSize-height={2048}
@@ -99,7 +99,9 @@ function Daylight({ shadows }: { shadows: boolean }) {
           rotation={[0, Math.PI, 0]}
         />
       ))}
-      <pointLight position={[0.5, 3.6, 1.5]} intensity={9} distance={14} decay={2} color="#fffaf0" />
+      <pointLight position={[0.5, 3.6, 1.5]} intensity={7} distance={14} decay={2} color="#ffe9cc" />
+      {/* the desk lamp, switched on */}
+      <pointLight position={[0.72, DESK.height + 0.38, DESK.z - 0.3]} intensity={0.9} distance={3} decay={2} color="#ffc98a" />
       {/* light bouncing back off the floor and the near wall lifts the window wall */}
       <directionalLight position={[1, 3, 6]} intensity={1.3} color="#fff8ee" />
     </>
@@ -188,7 +190,7 @@ function Room({
       <RoomShell assets={assets} shadows={high} />
       {shelf && (
         <group position={[-ROOM.halfWidth + 0.27, 0, -0.9]} rotation={[0, Math.PI / 2, 0]} scale={0.86}>
-          <Bookcase shelf={shelf} index={2} assets={assets} fonts={fonts} shadows={high} placement={SPARSE} plate={false} />
+          <Bookcase shelf={shelf} index={2} assets={assets} fonts={fonts} shadows={high} placement={SHELVES} plate={false} />
         </group>
       )}
       <Desk assets={assets} fonts={fonts} shadows={high} />
@@ -241,7 +243,7 @@ export default function ReadingRoomScene({ progress, reduceMotion, onReady }: Re
       gl={{ antialias: false, powerPreference: "high-performance", stencil: false }}
       aria-hidden="true"
     >
-      <color attach="background" args={["#eceeea"]} />
+      <color attach="background" args={["#f2eadc"]} />
       <Suspense fallback={null}>
         <Room
           progress={progress}

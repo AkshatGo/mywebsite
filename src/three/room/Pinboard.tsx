@@ -68,14 +68,12 @@ export function Pinboard({
   fonts: { serif: string; mono: string };
   shadows: boolean;
 }) {
+  // a cork board in an oak frame over an oak plan chest
   const linen = useMemo(
-    () => assets.surface("plaster", BOARD.width, BOARD.height, 0.7, { color: new THREE.Color("#e9e2d2") }),
+    () => assets.surface("plaster", BOARD.width, BOARD.height, 0.35, { color: new THREE.Color("#c99a68") }),
     [assets],
   );
-  const oak = useMemo(
-    () => assets.surface("ash", 1, 1, 1, { normalScale: new THREE.Vector2(0.4, 0.4) }),
-    [assets],
-  );
+  const oak = useMemo(() => assets.surface("oak_panel", 1, 1, 1), [assets]);
   const cards = useMemo(
     () =>
       timeline.slice(0, 6).map((entry, index) => ({

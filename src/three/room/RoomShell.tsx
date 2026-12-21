@@ -7,14 +7,18 @@ import type { LibraryAssets } from "../library/useLibraryAssets";
 import { ROOM, WINDOWS } from "./layout";
 
 /**
- * Floor, limewashed walls, a beamed ceiling and the two tall windows on the
- * far wall, with a bright sky behind them. The window bars are real geometry,
- * so the sun throws their shadow across the floor and the desk.
+ * A panelled study: honey oak floor, oak panelling to picture-rail height
+ * with warm plaster above, a boarded ceiling on walnut beams, and two tall
+ * oak-framed windows on the far wall with a bright sky behind them. The
+ * window bars are real geometry, so the sun throws their shadow across the
+ * floor and the desk.
  */
+
+const PANEL_HEIGHT = 2.35;
 
 const WIDTH = ROOM.halfWidth * 2;
 const DEPTH = ROOM.front - ROOM.back;
-const FRAME = "#f4f2ec";
+const FRAME = "#8a5a32";
 
 function backWallShape(): THREE.Shape {
   const shape = new THREE.Shape();
@@ -84,17 +88,71 @@ function Window({ x, width, bottom, height, shadows }: (typeof WINDOWS)[number] 
   );
 }
 
+/**
+ * Raised-panel wainscot along one wall: a flat oak backing with stiles,
+ * rails, a skirting and a moulded cap, every piece real geometry so the
+ * light picks out the edges.
+ */
+function Panelling({
+  length,
+  height,
+  assets,
+  trim,
+  shadows,
+  bay = 1.05,
+}: {
+  length: number;
+  height: number;
+  assets: LibraryAssets;
+  trim: THREE.Material;
+  shadows: boolean;
+  bay?: number;
+}) {
+  // the panel boards carry the grain, laid vertically at true scale
+  const oak = useMemo(() => assets.surface("oak_panel", length, height, 0.45), [assets, length, height]);
+  const bays = Math.max(1, Math.round(length / bay));
+  const step = length / bays;
+  const stile = 0.09;
+  const depth = 0.028;
+  const rails = height > 1.2 ? [0.2, height * 0.42, height - 0.08] : [0.2, height - 0.06];
+  return (
+    <group>
+      <mesh position={[0, height / 2, 0.005]} material={oak} receiveShadow>
+        <planeGeometry args={[length, height]} />
+      </mesh>
+      {Array.from({ length: bays + 1 }, (_, index) => (
+        <mesh key={index} position={[-length / 2 + index * step, height / 2, depth / 2]} material={trim} castShadow={shadows} receiveShadow>
+          <boxGeometry args={[stile, height, depth]} />
+        </mesh>
+      ))}
+      {rails.map((y) => (
+        <mesh key={y} position={[0, y, depth / 2]} material={trim} castShadow={shadows} receiveShadow>
+          <boxGeometry args={[length, stile, depth]} />
+        </mesh>
+      ))}
+      {/* skirting and cap moulding */}
+      <mesh position={[0, 0.08, depth]} material={trim} castShadow={shadows} receiveShadow>
+        <boxGeometry args={[length, 0.16, 0.035]} />
+      </mesh>
+      <mesh position={[0, height + 0.02, depth + 0.012]} material={trim} castShadow={shadows} receiveShadow>
+        <boxGeometry args={[length, 0.05, 0.07]} />
+      </mesh>
+    </group>
+  );
+}
+
 export function RoomShell({ assets, shadows }: { assets: LibraryAssets; shadows: boolean }) {
   const materials = useMemo(() => {
-    const limewash = new THREE.Color("#ffffff");
+    const plaster = new THREE.Color("#fff3e0");
     return {
-      floor: assets.surface("oak_pale", WIDTH, DEPTH, 2.4),
-      wallSide: assets.surface("plaster", DEPTH, ROOM.height, 2.2, { color: limewash }),
-      wallEnd: assets.surface("plaster", 1, 1, 2.2, { color: limewash }),
-      ceiling: assets.surface("plaster", WIDTH, DEPTH, 2.2, { color: new THREE.Color("#f6f6f2") }),
-      rug: assets.surface("plaster", 3.6, 2.6, 0.8, { color: new THREE.Color("#d9d2c2") }),
-      beam: assets.surface("ash", 1, 1, 1),
-      skirting: new THREE.MeshStandardMaterial({ color: "#e4e2da", roughness: 0.8 }),
+      floor: assets.surface("oak_floor", WIDTH, DEPTH, 1.6, { color: new THREE.Color("#dccbb9") }),
+      wallSide: assets.surface("plaster", DEPTH, ROOM.height, 2.2, { color: plaster }),
+      wallEnd: assets.surface("plaster", 1, 1, 2.2, { color: plaster }),
+      ceiling: assets.surface("oak_panel", WIDTH, DEPTH, 1.2, { color: new THREE.Color("#f2e2c8") }),
+      rug: assets.surface("wool", 1, 1, 1),
+      beam: assets.surface("walnut", 1, 1, 1),
+      // stiles, rails and mouldings: stained oak, a shade deeper than the panels
+      trim: new THREE.MeshStandardMaterial({ color: "#8b5a31", roughness: 0.5 }),
     };
   }, [assets]);
 
@@ -138,23 +196,27 @@ export function RoomShell({ assets, shadows }: { assets: LibraryAssets; shadows:
         <planeGeometry args={[WIDTH, ROOM.height]} />
       </mesh>
 
-      {/* skirting */}
-      {[-1, 1].map((side) => (
-        <mesh key={side} position={[side * (ROOM.halfWidth - 0.012), 0.07, (ROOM.back + ROOM.front) / 2]} material={materials.skirting}>
-          <boxGeometry args={[0.024, 0.14, DEPTH]} />
-        </mesh>
-      ))}
-      <mesh position={[0, 0.07, ROOM.back + 0.012]} material={materials.skirting}>
-        <boxGeometry args={[WIDTH, 0.14, 0.024]} />
-      </mesh>
+      {/* oak panelling: full height on the side walls, below the sills on the window wall */}
+      <group position={[-ROOM.halfWidth, 0, (ROOM.back + ROOM.front) / 2]} rotation={[0, Math.PI / 2, 0]}>
+        <Panelling length={DEPTH} height={PANEL_HEIGHT} assets={assets} trim={materials.trim} shadows={shadows} />
+      </group>
+      <group position={[ROOM.halfWidth, 0, (ROOM.back + ROOM.front) / 2]} rotation={[0, -Math.PI / 2, 0]}>
+        <Panelling length={DEPTH} height={PANEL_HEIGHT} assets={assets} trim={materials.trim} shadows={shadows} />
+      </group>
+      <group position={[0, 0, ROOM.back]}>
+        <Panelling length={WIDTH} height={0.8} assets={assets} trim={materials.trim} shadows={shadows} bay={0.8} />
+      </group>
+      <group position={[0, 0, ROOM.front]} rotation={[0, Math.PI, 0]}>
+        <Panelling length={WIDTH} height={PANEL_HEIGHT} assets={assets} trim={materials.trim} shadows={shadows} />
+      </group>
 
-      {/* ceiling and pale oak beams */}
+      {/* boarded ceiling on walnut beams */}
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, ROOM.height, (ROOM.back + ROOM.front) / 2]} material={materials.ceiling}>
         <planeGeometry args={[WIDTH, DEPTH]} />
       </mesh>
-      {[-3.2, -0.6, 2].map((z) => (
-        <mesh key={z} position={[0, ROOM.height - 0.12, z]} material={materials.beam} castShadow={shadows}>
-          <boxGeometry args={[WIDTH, 0.24, 0.22]} />
+      {[-3.6, -1.6, 0.4, 2.4].map((z) => (
+        <mesh key={z} position={[0, ROOM.height - 0.13, z]} material={materials.beam} castShadow={shadows}>
+          <boxGeometry args={[WIDTH, 0.26, 0.24]} />
         </mesh>
       ))}
 

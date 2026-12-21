@@ -75,12 +75,12 @@
     background: var(--bg);
   }
   ::-webkit-scrollbar-thumb {
-    background: #c3c7c0;
+    background: #c9b597;
     border: 2px solid var(--bg);
     border-radius: 999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #a9aea6;
+    background: #a88f6e;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -368,30 +368,32 @@
     border-top: 3px solid color-mix(in srgb, var(--stamp) 55%, transparent);
   }
 
-  /* the desk: pale oak with the window light falling across it */
+  /* the desk: walnut, with the window light falling across it */
   .desk-surface {
-    background-color: #ead9c1;
+    background-color: var(--walnut);
     background-image:
-      linear-gradient(105deg, rgba(255, 252, 244, 0) 8%, rgba(255, 252, 244, 0.55) 18%, rgba(255, 252, 244, 0.55) 34%, rgba(255, 252, 244, 0) 44%,
-        rgba(255, 252, 244, 0) 56%, rgba(255, 252, 244, 0.5) 64%, rgba(255, 252, 244, 0.5) 80%, rgba(255, 252, 244, 0) 90%),
-      linear-gradient(rgba(246, 236, 220, 0.72), rgba(246, 236, 220, 0.72)),
-      url("/library/textures/ash_albedo.webp");
-    background-size: 100% 100%, 100% 100%, 640px 640px;
+      linear-gradient(105deg, rgba(255, 226, 180, 0) 8%, rgba(255, 226, 180, 0.16) 18%, rgba(255, 226, 180, 0.16) 34%, rgba(255, 226, 180, 0) 44%,
+        rgba(255, 226, 180, 0) 56%, rgba(255, 226, 180, 0.14) 64%, rgba(255, 226, 180, 0.14) 80%, rgba(255, 226, 180, 0) 90%),
+      url("/library/textures/walnut_albedo.webp");
+    background-size: 100% 100%, 380px 380px;
+    box-shadow: inset 0 14px 24px -14px rgba(0, 0, 0, 0.45);
   }
 
+  /* cork, in an oak frame */
   .linen-board {
-    background-color: #ebe6d9;
-    background-image:
-      repeating-linear-gradient(0deg, rgba(90, 80, 60, 0.05) 0 1px, transparent 1px 3px),
-      repeating-linear-gradient(90deg, rgba(90, 80, 60, 0.04) 0 1px, transparent 1px 4px);
-    box-shadow: inset 0 0 0 10px #d9c4a1, inset 0 0 0 11px rgba(60, 45, 20, 0.15);
+    background-color: #c29464;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.25 0 0 0 0 0.14 0 0 0 0 0.06 0 0 0 0.55 -0.05'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23c)'/%3E%3C/svg%3E");
+    box-shadow:
+      inset 0 0 0 14px #8b5a31,
+      inset 0 0 0 15px rgba(30, 15, 5, 0.35),
+      inset 0 22px 30px -20px rgba(30, 15, 5, 0.5);
   }
 
   /* a manila folder seen from above */
   .case-folder {
     position: relative;
     padding-top: 1.6rem;
-    filter: drop-shadow(0 10px 18px rgba(60, 45, 20, 0.2));
+    filter: drop-shadow(0 12px 18px rgba(20, 10, 2, 0.45));
     transition: transform var(--dur-3) var(--ease-out), filter var(--dur-3) var(--ease-out);
   }
   .case-folder__tab {
@@ -426,7 +428,7 @@
     margin-top: 0.6rem;
     padding-left: 0.2rem;
     font-size: 0.9375rem;
-    color: var(--ink-2);
+    color: #f3e6cf;
     text-decoration: underline;
     text-decoration-color: transparent;
     text-underline-offset: 3px;
@@ -435,7 +437,7 @@
   .case-folder:hover,
   .case-folder:focus-visible {
     transform: translateY(-6px) rotate(-0.4deg);
-    filter: drop-shadow(0 18px 26px rgba(60, 45, 20, 0.24));
+    filter: drop-shadow(0 20px 26px rgba(20, 10, 2, 0.5));
   }
   .case-folder:hover .case-folder__open,
   .case-folder:focus-visible .case-folder__open {
@@ -463,7 +465,7 @@
     transform: rotate(-4deg);
   }
   .stamp--ink {
-    color: #2c3e6b;
+    color: #3b2a1c;
   }
 
   .paper-clip {
@@ -511,7 +513,10 @@
   /* the card catalogue */
   .catalogue-drawer {
     border-radius: 6px;
-    background: linear-gradient(180deg, #ead9bd, #e2cfaf);
+    background:
+      linear-gradient(180deg, rgba(255, 240, 215, 0.12), rgba(40, 20, 5, 0.08)),
+      url("/library/textures/oak_panel_albedo.webp") 0 0 / 380px 380px,
+      #a8754a;
     box-shadow:
       inset 0 2px 0 rgba(255, 255, 255, 0.5),
       0 10px 24px rgba(60, 45, 20, 0.14);
@@ -520,9 +525,10 @@
     display: inline-block;
     margin: 1rem 0 0 1.25rem;
     padding: 0.3rem 0.9rem;
-    border: 1.5px solid var(--brass);
+    border: 1.5px solid #6e5418;
     border-radius: 3px;
-    background: var(--paper);
+    background: linear-gradient(180deg, #e7cf8c, #c9a65a);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   }
   .catalogue-card {
     background: var(--paper);

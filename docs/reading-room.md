@@ -69,3 +69,23 @@ Lighting: Poly Haven "Quarry 01" sky (CC0), a morning sun through the window
 bars (real geometry, so their shadows fall across the floor), area light from
 each window, neutral tone mapping. Phones and browsers without WebGL see
 `public/room/room.webp` and `desk.webp`, portrait renders of the same scene.
+
+## Woody pass (21 December 2026)
+
+The owner asked for it "realistic and woody". Changes:
+
+- `assets/make_wood.py` draws wood the way it grows: annual rings cut at an
+  angle (flat-sawn arches), open pores along the grain, board-to-board colour
+  variation and real seams. It makes `oak_floor` (staggered honey-oak boards),
+  `walnut` (desk, bookcase, beams) and `oak_panel` (wall panelling).
+- The room is panelled in oak to picture-rail height with warm plaster above,
+  oak window frames, walnut beams over a boarded ceiling, a green wool rug,
+  a walnut pedestal desk with a leather top, and a fuller bookcase.
+- Warmer sun, the desk lamp switched on.
+- On the page: the desk section is walnut, the field log is a cork board in an
+  oak frame, the catalogue drawers are oak with brass labels, and the ink is
+  walnut-brown instead of blue-black.
+
+Photo textures were considered and not used: Poly Haven is not reachable from
+the build machine, and the photographic wood in the three.js repository has no
+licence note, so it can't be shipped in a public site.
